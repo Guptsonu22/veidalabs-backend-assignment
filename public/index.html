@@ -365,7 +365,7 @@
                     data.resources.forEach(r => {
                         const isPPT = r.type === 'ppt';
                         const btnColor = isPPT ? 'btn-teal' : 'btn-blue';
-                        const btnText = isPPT ? 'Open' : 'Watch';
+                        const btnText = isPPT ? 'View Slides' : 'Watch';
 
                         // Icons (Simple SVGs)
                         const pptIcon = `<svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="#FEE2E2"/><path d="M14 12h8a4 4 0 0 1 0 8h-4v8h-4V12z" fill="#DC2626"/></svg>`;
@@ -373,16 +373,33 @@
 
                         const card = document.createElement('div');
                         card.className = 'resource-card';
+
+                        const actionButton = document.createElement('a');
+                        actionButton.className = `action-btn ${btnColor}`;
+                        actionButton.textContent = btnText;
+                        actionButton.href = r.url;
+
+                        // Special handling for PPT: Open internal viewer
+                        if (isPPT) {
+                            actionButton.href = "#";
+                            actionButton.onclick = (e) => {
+                                e.preventDefault();
+                                openPresentation(query, data.answer);
+                            };
+                        } else {
+                            actionButton.target = "_blank";
+                        }
+
                         card.innerHTML = `
                             <div class="resource-icon-wrapper">
                                 ${isPPT ? pptIcon : vidIcon}
                             </div>
                             <div class="resource-info">
-                                <a href="${r.url}" target="_blank" class="resource-title">${r.title}</a>
-                                <p class="resource-meta">${r.type === 'ppt' ? 'PowerPoint Presentation' : 'YouTube Video'}</p>
+                                <a href="${r.url}" class="resource-title" ${isPPT ? 'onclick="return false;"' : 'target="_blank"'}>${r.title}</a>
+                                <p class="resource-meta">${r.type === 'ppt' ? 'Interactive Guide' : 'YouTube Video'}</p>
                             </div>
-                            <a href="${r.url}" target="_blank" class="action-btn ${btnColor}">${btnText}</a>
                         `;
+                        card.appendChild(actionButton);
                         resourcesList.appendChild(card);
                     });
                 }
@@ -397,7 +414,44 @@
                 input.focus();
             }
         });
+
+        // Modal Logic
+        const modal = document.getElementById('pptModal');
+
+        function openPresentation(title, content) {
+            document.getElementById('slideTitle').textContent = title.toUpperCase();
+
+            // Format content into bullet points
+            const bullets = content.split('. ').filter(s => s.length > 0).map(s => `<li>${s}.</li>`).join('');
+            document.getElementById('slideContent').innerHTML = `<ul>${bullets}</ul>`;
+
+            modal.style.display = 'flex';
+        }
+
+        function closePresentation() {
+            modal.style.display = 'none';
+        }
     </script>
+
+    <!-- Presentation Modal -->
+    <div id="pptModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closePresentation()">&times;</button>
+            <div class="slide-preview">
+                <div class="slide-header">
+                    <div class="slide-logo">Jiji</div>
+                    <div class="slide-date">Generated Just Now</div>
+                </div>
+                <h1 id="slideTitle" style="color: #2563eb; margin-bottom: 2rem;">TOPIC TITLE</h1>
+                <div id="slideContent" class="slide-body">
+                    <!-- Content injected here -->
+                </div>
+                <div class="slide-footer">
+                    VeidaLabs AI Companion
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
 
 </html>
