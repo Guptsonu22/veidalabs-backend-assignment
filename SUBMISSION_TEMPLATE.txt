@@ -1,0 +1,13 @@
+Submission Details
+------------------
+
+1. Name: [Your Name]
+2. Subject: VL Software Developer Hiring Assignment
+3. LinkedIn Profile: [Your LinkedIn URL]
+4. GitHub Profile: [Your GitHub URL]
+5. Resume: [Link to Resume or "Attached"]
+6. Assignment GitHub Repo + Short Readme: [Link to this Repo on GitHub]
+7. Supabase schema / SQL (or migration file): [Link to /supabase/schema.sql in repo]
+8. Working Demo Video: [Link to Video demonstrating the API (e.g. using Postman or curl)]
+
+Email to: hello@veidalabs.com
