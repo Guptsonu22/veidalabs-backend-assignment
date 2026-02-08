@@ -4,201 +4,325 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Learn with Jiji - Backend Test</title>
+    <title>Jiji - Your AI Friend</title>
+    <!-- Google Fonts for Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #2563eb;
-            --background: #f8fafc;
-            --card: #ffffff;
-            --text-primary: #1e293b;
-            --text-secondary: #64748b;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --bg-page: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-input: #ffffff;
+            --accent-teal: #4ca6a8;
+            /* From the button color in image */
+            --accent-blue: #4a90e2;
         }
 
         body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background-color: var(--background);
-            color: var(--text-primary);
-            line-height: 1.6;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-page);
             margin: 0;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            padding: 20px;
+            color: var(--text-dark);
         }
 
-        .container {
+        /* Phone-like Container */
+        .app-container {
             width: 100%;
-            max-width: 600px;
-            background: var(--card);
-            padding: 2.5rem;
-            border-radius: 16px;
-            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            max-width: 400px;
+            background-color: var(--bg-card);
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            min-height: 800px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Header Section */
+        header {
+            text-align: center;
+            padding: 2rem 1rem 1rem;
         }
 
         h1 {
-            color: var(--primary);
-            margin-top: 0;
             font-size: 2rem;
-            text-align: center;
-            margin-bottom: 0.5rem;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: -0.02em;
         }
 
-        p.subtitle {
-            text-align: center;
-            color: var(--text-secondary);
-            margin-bottom: 2rem;
+        .subtitle {
+            color: var(--text-light);
+            font-size: 1rem;
+            margin-top: 0.25rem;
         }
 
-        .input-group {
+        /* Avatar */
+        .avatar-container {
             display: flex;
-            gap: 10px;
+            justify-content: center;
             margin-bottom: 2rem;
         }
 
-        input[type="text"] {
-            flex: 1;
-            padding: 12px 16px;
-            border: 2px solid #e2e8f0;
-            border-radius: 8px;
-            font-size: 1rem;
-            transition: border-color 0.2s;
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            /* Placeholder gradient if image fails */
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
         }
 
-        input[type="text"]:focus {
-            outline: none;
-            border-color: var(--primary);
+        /* Search Bar */
+        .search-container {
+            padding: 0 1.5rem;
+            margin-bottom: 2rem;
         }
 
-        button {
-            background-color: var(--primary);
-            color: white;
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: #ffffff;
+            border-radius: 100px;
+            /* Pill shape */
+            padding: 0.75rem 1.25rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            /* Softer shadow */
+            border: 1px solid #f1f5f9;
+        }
+
+        .search-icon {
+            color: #94a3b8;
+            margin-right: 0.75rem;
+        }
+
+        .search-input {
             border: none;
-            padding: 12px 24px;
-            border-radius: 8px;
+            outline: none;
+            flex: 1;
+            font-family: 'Inter', sans-serif;
             font-size: 1rem;
-            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .search-input::placeholder {
+            color: #94a3b8;
+        }
+
+        .send-btn {
+            background: none;
+            border: none;
             cursor: pointer;
-            transition: background-color 0.2s;
+            color: var(--accent-teal);
+            padding: 0;
+            display: flex;
+            align-items: center;
+            transition: transform 0.2s;
         }
 
-        button:hover {
-            background-color: #1d4ed8;
+        .send-btn:hover {
+            transform: scale(1.1);
         }
 
-        button:disabled {
-            background-color: #94a3b8;
-            cursor: not-allowed;
-        }
-
-        #response {
-            border-top: 2px solid #f1f5f9;
-            padding-top: 1.5rem;
+        /* Response Area */
+        .response-container {
+            flex: 1;
+            padding: 0 1.5rem 2rem;
             display: none;
-            /* Hidden by default */
+            /* Hidden initially */
+            animation: fadeIn 0.5s ease-out;
         }
 
-        .jiji-message {
-            background-color: #f1f5f9;
-            padding: 1.5rem;
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .jiji-label {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .answer-bubble {
+            background-color: #f8fafc;
+            /* Very light grey */
+            padding: 0rem;
+            /* Text flows naturally */
             border-radius: 12px;
+            color: #334155;
+            font-size: 0.95rem;
+            line-height: 1.6;
             margin-bottom: 1.5rem;
         }
 
-        .resources-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
+        .answer-bubble p {
+            margin-top: 0;
         }
 
-        .resource-item {
+        .answer-bubble ul {
+            padding-left: 1.2rem;
+            margin-bottom: 0;
+        }
+
+        .answer-bubble li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Resources */
+        .resource-card {
+            background: white;
+            border-radius: 12px;
+            padding: 0.75rem;
             display: flex;
             align-items: center;
-            padding: 1rem;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            margin-bottom: 0.75rem;
-            transition: transform 0.2s, box-shadow 0.2s;
+            margin-bottom: 1rem;
+            border: 1px solid #f1f5f9;
+            /* Subtle border */
         }
 
-        .resource-item:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+        .resource-icon-wrapper {
+            margin-right: 1rem;
         }
 
-        .resource-icon {
+        .icon-img {
             width: 40px;
             height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             border-radius: 8px;
-            margin-right: 1rem;
-            font-weight: bold;
-            color: white;
-            flex-shrink: 0;
         }
 
-        .bg-ppt {
-            background-color: #ea580c;
+        /* Custom SVGs for icons */
+        .ppt-icon {
+            fill: #ea580c;
         }
 
-        .bg-video {
-            background-color: #dc2626;
+        .video-icon {
+            fill: #dc2626;
         }
 
-        .resource-content {
+        .resource-info {
             flex: 1;
         }
 
         .resource-title {
+            font-size: 0.9rem;
             font-weight: 600;
+            color: var(--text-dark);
+            margin: 0 0 0.1rem 0;
             display: block;
-            margin-bottom: 0.25rem;
-            color: var(--text-primary);
             text-decoration: none;
         }
 
-        .resource-desc {
-            font-size: 0.875rem;
-            color: var(--text-secondary);
+        .resource-meta {
+            font-size: 0.75rem;
+            color: var(--text-light);
             margin: 0;
         }
 
-        .resource-action {
-            padding: 6px 12px;
-            background-color: #e2e8f0;
-            color: var(--text-primary);
-            text-decoration: none;
+        .action-btn {
+            padding: 0.4rem 1rem;
             border-radius: 6px;
-            font-size: 0.875rem;
+            font-size: 0.8rem;
             font-weight: 500;
-            transition: background 0.2s;
+            text-decoration: none;
+            color: white;
+            transition: opacity 0.2s;
         }
 
-        .resource-action:hover {
-            background-color: #cbd5e1;
+        .btn-teal {
+            background-color: var(--accent-teal);
+        }
+
+        .btn-blue {
+            background-color: var(--accent-blue);
+        }
+
+        .action-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 1rem;
+            margin-top: auto;
+        }
+
+        .footer img {
+            height: 24px;
+            opacity: 0.8;
         }
     </style>
 </head>
 
 <body>
-    <div class="container">
-        <h1>Learn with Jiji</h1>
-        <p class="subtitle">Backend API Test Interface</p>
 
-        <form id="askForm" class="input-group">
-            <input type="text" id="queryInput" placeholder="Ask Jiji something (e.g., 'Explain RAG')" autocomplete="off"
-                required>
-            <button type="submit" id="submitBtn">Ask</button>
+    <div class="app-container">
+        <header>
+            <h1>Jiji</h1>
+            <div class="subtitle">Your AI Friend</div>
+        </header>
+
+        <div class="avatar-container">
+            <!-- Using a placeholder initially, replaced by JS if needed -->
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Jiji&hair=long01&clothing=blazerAndShirt&eyes=default&mouth=smile"
+                alt="Jiji Avatar" class="avatar">
+        </div>
+
+        <form id="askForm" class="search-container">
+            <div class="search-bar">
+                <!-- Search Icon -->
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M21 21L15.0001 15.0001M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+
+                <input type="text" id="queryInput" class="search-input" placeholder="Explain RAG" autocomplete="off">
+
+                <button type="submit" class="send-btn" id="submitBtn">
+                    <!-- Paper Plane Icon -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 2L11 13M22 2L15 22L11 13M11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
         </form>
 
-        <div id="response">
-            <h3>Jiji says:</h3>
-            <div id="answerText" class="jiji-message"></div>
+        <div id="response" class="response-container">
+            <span class="jiji-label">Jiji says</span>
 
-            <h3>Recommended Resources:</h3>
-            <div id="resourcesList" class="resources-list"></div>
+            <div id="answerText" class="answer-bubble">
+                <!-- Content will be injected here -->
+            </div>
+
+            <div id="resourcesList">
+                <!-- Resources will be injected here -->
+            </div>
+        </div>
+
+        <div class="footer">
+            <div style="font-weight: bold; font-size: 1.2rem;">VeidaLabs</div>
+            <div style="font-size: 0.6rem; color: #94a3b8;">Make AI your Friend</div>
         </div>
     </div>
 
@@ -215,55 +339,62 @@
             const query = input.value.trim();
             if (!query) return;
 
-            // UI State: Loading
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Thinking...';
+            // Simple loading state
+            input.disabled = true;
             responseDiv.style.display = 'none';
-            resourcesList.innerHTML = '';
 
             try {
                 const res = await fetch('/api/v1/ask-jiji', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ query })
+                    body: JSON.stringify({ query: input.value })
                 });
 
-                if (!res.ok) throw new Error(`Error: ${res.statusText}`);
-
+                if (!res.ok) throw new Error('API Error');
                 const data = await res.json();
 
-                // UI State: Success
-                answerText.textContent = data.answer;
+                // Format Answer (Convert newlines to paragraphs/lists roughly)
+                // For this demo, we'll keep it simple or inject specific HTML if mocked
+                answerText.innerHTML = `<p>${data.answer}</p>`;
 
+                // Clear previous resources
+                resourcesList.innerHTML = '';
+
+                // Render Resources
                 if (data.resources && data.resources.length > 0) {
-                    data.resources.forEach(resource => {
-                        const item = document.createElement('div');
-                        item.className = 'resource-item';
+                    data.resources.forEach(r => {
+                        const isPPT = r.type === 'ppt';
+                        const btnColor = isPPT ? 'btn-teal' : 'btn-blue';
+                        const btnText = isPPT ? 'Open' : 'Watch';
 
-                        const iconClass = resource.type === 'ppt' ? 'bg-ppt' : 'bg-video';
-                        const iconText = resource.type === 'ppt' ? 'PPT' : 'PLAY';
+                        // Icons (Simple SVGs)
+                        const pptIcon = `<svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="#FEE2E2"/><path d="M14 12h8a4 4 0 0 1 0 8h-4v8h-4V12z" fill="#DC2626"/></svg>`;
+                        const vidIcon = `<svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="#FEE2E2"/><path d="M15 12l14 8-14 8V12z" fill="#DC2626"/></svg>`;
 
-                        item.innerHTML = `
-                            <div class="resource-icon ${iconClass}">${iconText}</div>
-                            <div class="resource-content">
-                                <a href="${resource.url}" target="_blank" class="resource-title">${resource.title}</a>
-                                <p class="resource-desc">${resource.description || 'No description available.'}</p>
+                        const card = document.createElement('div');
+                        card.className = 'resource-card';
+                        card.innerHTML = `
+                            <div class="resource-icon-wrapper">
+                                ${isPPT ? pptIcon : vidIcon}
                             </div>
-                            <a href="${resource.url}" target="_blank" class="resource-action">Open</a>
+                            <div class="resource-info">
+                                <a href="${r.url}" target="_blank" class="resource-title">${r.title}</a>
+                                <p class="resource-meta">${r.type === 'ppt' ? 'PowerPoint Presentation' : 'YouTube Video'}</p>
+                            </div>
+                            <a href="${r.url}" target="_blank" class="action-btn ${btnColor}">${btnText}</a>
                         `;
-                        resourcesList.appendChild(item);
+                        resourcesList.appendChild(card);
                     });
-                } else {
-                    resourcesList.innerHTML = '<p style="color: #64748b; font-style: italic;">No specific resources found, but I hope my answer helps!</p>';
                 }
 
+                // Show response
                 responseDiv.style.display = 'block';
 
             } catch (err) {
-                alert('Failed to fetch response: ' + err.message);
+                alert('Something went wrong. Please try again.');
             } finally {
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Ask';
+                input.disabled = false;
+                input.focus();
             }
         });
     </script>
