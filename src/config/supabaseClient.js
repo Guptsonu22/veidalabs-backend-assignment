@@ -24,14 +24,14 @@ if (supabaseUrl && supabaseKey) {
                                 id: 'mock-id-1',
                                 title: 'Mocked Presentation on RAG',
                                 type: 'ppt',
-                                url: '#',
+                                url: 'https://filesamples.com/samples/document/pptx/sample1.pptx',
                                 description: 'This is a sample PowerPoint presentation returned by the mock client.'
                             },
                             {
                                 id: 'mock-id-2',
                                 title: 'Mocked Video on AI',
                                 type: 'video',
-                                url: '#',
+                                url: 'https://www.youtube.com/watch?v=T-D1OfcDW1M',
                                 description: 'This is a sample Video resource returned by the mock client.'
                             }
                         ],
