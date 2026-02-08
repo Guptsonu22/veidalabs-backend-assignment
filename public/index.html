@@ -374,32 +374,53 @@
                         const card = document.createElement('div');
                         card.className = 'resource-card';
 
+                        // 1. Icon
+                        const iconDiv = document.createElement('div');
+                        iconDiv.className = 'resource-icon-wrapper';
+                        iconDiv.innerHTML = isPPT ? pptIcon : vidIcon;
+                        card.appendChild(iconDiv);
+
+                        // 2. Info (Title + Meta)
+                        const infoDiv = document.createElement('div');
+                        infoDiv.className = 'resource-info';
+
+                        const titleLink = document.createElement('a');
+                        titleLink.className = 'resource-title';
+                        titleLink.textContent = r.title;
+                        titleLink.href = r.url;
+
+                        const metaP = document.createElement('p');
+                        metaP.className = 'resource-meta';
+                        metaP.textContent = isPPT ? 'Interactive Guide' : 'YouTube Video';
+
+                        infoDiv.appendChild(titleLink);
+                        infoDiv.appendChild(metaP);
+                        card.appendChild(infoDiv);
+
+                        // 3. Action Button
                         const actionButton = document.createElement('a');
                         actionButton.className = `action-btn ${btnColor}`;
                         actionButton.textContent = btnText;
                         actionButton.href = r.url;
+                        card.appendChild(actionButton);
 
-                        // Special handling for PPT: Open internal viewer
+                        // Event Handling for PPT
                         if (isPPT) {
-                            actionButton.href = "#";
-                            actionButton.onclick = (e) => {
+                            const openHandler = (e) => {
                                 e.preventDefault();
                                 openPresentation(query, data.answer);
                             };
+
+                            titleLink.href = "#";
+                            titleLink.onclick = openHandler;
+
+                            actionButton.href = "#";
+                            actionButton.onclick = openHandler;
                         } else {
+                            titleLink.target = "_blank";
                             actionButton.target = "_blank";
                         }
 
-                        card.innerHTML = `
-                            <div class="resource-icon-wrapper">
-                                ${isPPT ? pptIcon : vidIcon}
-                            </div>
-                            <div class="resource-info">
-                                <a href="${r.url}" class="resource-title" ${isPPT ? 'onclick="return false;"' : 'target="_blank"'}>${r.title}</a>
-                                <p class="resource-meta">${r.type === 'ppt' ? 'Interactive Guide' : 'YouTube Video'}</p>
-                            </div>
-                        `;
-                        card.appendChild(actionButton);
                         resourcesList.appendChild(card);
                     });
                 }
