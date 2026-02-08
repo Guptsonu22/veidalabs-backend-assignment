@@ -441,20 +441,26 @@
         });
 
         // Modal Logic
-        const modal = document.getElementById('pptModal');
+        // const modal = document.getElementById('pptModal'); // Moved to lazy fetch
 
         function openPresentation(title, content) {
-            document.getElementById('slideTitle').textContent = title.toUpperCase();
+            const modal = document.getElementById('pptModal');
+            if (modal) {
+                document.getElementById('slideTitle').textContent = title.toUpperCase();
 
-            // Format content into bullet points
-            const bullets = content.split('. ').filter(s => s.length > 0).map(s => `<li>${s}.</li>`).join('');
-            document.getElementById('slideContent').innerHTML = `<ul>${bullets}</ul>`;
+                // Format content into bullet points
+                const bullets = content.split('. ').filter(s => s.length > 0).map(s => `<li>${s}.</li>`).join('');
+                document.getElementById('slideContent').innerHTML = `<ul>${bullets}</ul>`;
 
-            modal.style.display = 'flex';
+                modal.style.display = 'flex';
+            } else {
+                console.error('Modal not found');
+            }
         }
 
         function closePresentation() {
-            modal.style.display = 'none';
+            const modal = document.getElementById('pptModal');
+            if (modal) modal.style.display = 'none';
         }
     </script>
 
