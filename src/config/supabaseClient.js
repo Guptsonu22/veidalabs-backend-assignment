@@ -24,7 +24,7 @@ if (supabaseUrl && supabaseKey) {
                                 id: 'mock-id-1',
                                 title: 'Mocked Presentation on RAG',
                                 type: 'ppt',
-                                url: 'https://filesamples.com/samples/document/pptx/sample1.pptx',
+                                url: 'https://scholar.harvard.edu/files/trman/files/sample_pptx.pptx',
                                 description: 'This is a sample PowerPoint presentation returned by the mock client.'
                             },
                             {
